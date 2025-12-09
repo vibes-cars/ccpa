@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" style="scrollbar-gutter: stable;">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <title>Text Field App</title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}>
+    </script>
+  </head>
+  <body class="bg-white antialiased">
+    <div class="px-4 py-10 sm:px-6 sm:py-28 lg:px-8 xl:px-28 xl:py-32">
+      <div class="mx-auto max-w-xl">
+        <.flash_group flash={@flash} />
+        
+        <div class="text-center">
+          
+          <p class="text-lg text-zinc-600 mb-8">
+            Enter a list of emails to process:
+          </p>
+        </div>
+
+        <div class="bg-zinc-50 rounded-2xl p-8">
+          <form action={~p"/submit"} method="post" class="space-y-6">
+            <input name="_csrf_token" type="hidden" value={get_csrf_token()} />
+            
+            <div>
+              <label for="emails" class="block text-sm font-medium leading-6 text-zinc-900 mb-2">
+                Emails (one per line or comma-separated):
+              </label>
+              <textarea 
+                name="emails" 
+                id="emails" 
+                rows="6"
+                class="block w-full rounded-md border-0 py-2 px-3 text-zinc-900 shadow-sm ring-1 ring-inset ring-zinc-300 placeholder:text-zinc-400 focus:ring-2 focus:ring-inset focus:ring-orange-500 sm:text-sm sm:leading-6 resize-vertical" 
+                placeholder="user1@example.com&#10;user2@example.com&#10;user3@example.com"
+                required
+              ></textarea>
+            </div>
+            
+            <div class="flex justify-center">
+              <button 
+                type="submit" 
+                class="rounded-md bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 transition-colors"
+              >
+                Process Emails
+              </button>
+            </div>
+          </form>
+        </div>
+        
+      
+      </div>
+    </div>
+  </body>
+</html>
